@@ -1,0 +1,19 @@
+{
+  "name": "lookism-fighter-dev",
+  "version": "1.0.75",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/local.mjs",
+    "dev": "npm start",
+    "test": "node scripts/build.mjs && node tests/two-clients.cjs",
+    "docs": "jsdoc -c jsdoc.json"
+  },
+  "devDependencies": {
+    "jsdoc": "4.0.5"
+  }
+}

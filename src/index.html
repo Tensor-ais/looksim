@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LOOKISM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="arcade.css" />
+  <link rel="stylesheet" href="arenas.css" />
+  <body>
+    <main>
+      <div class="marquee">
+        <h1><img class="match-logo" src="lookism-title.webp" alt="LOOKISM" /></h1>
+        <button id="mainMenu">메인 메뉴</button>
+        <button class="fullscreen-toggle" type="button" hidden>전체 화면</button>
+        <button id="help">조작법　⌨</button>
+      </div>
+      <section class="stage">
+        <canvas id="arena" width="640" height="300" aria-label="심야 골목 대전 경기장"></canvas>
+        <div class="hud">
+          <div class="hudside">
+            <canvas id="face1"></canvas>
+            <label>
+              <i>P1</i>
+              <b id="p1"></b>
+              <small id="guardLamp" hidden>가드 중</small>
+            </label>
+            <meter id="h1" max="160" value="160"></meter>
+            <meter class="super-meter" aria-label="필살기 게이지" max="100" value="0"></meter>
+          </div>
+          <strong id="clock">60</strong>
+          <div class="right hudside">
+            <canvas id="face2"></canvas>
+            <label>
+              <b id="p2"></b>
+              <i>CPU</i>
+            </label>
+            <meter id="h2" max="160" value="160"></meter>
+            <meter class="super-meter" aria-label="필살기 게이지" max="100" value="0"></meter>
+          </div>
+        </div>
+        <div id="message"></div>
+        <div class="location">◆ &nbsp; STAGE 01 &nbsp; / &nbsp; 서울 뒷골목</div>
+      </section>
+      <div class="match">
+        <strong id="round">ARCADE MODE</strong>
+        <span id="score">1 PLAYER &nbsp; / &nbsp; VS CPU</span>
+        <button id="train">훈련장</button>
+        <button id="go">대전 시작 &nbsp; ▶</button>
+      </div>
+      <section id="tools" hidden>
+        <label>
+          더미 행동
+          <select id="behavior">
+            <option value="idle">서 있기</option>
+            <option value="guard">항상 가드</option>
+            <option value="attack">접근 · 반복 공격</option>
+          </select>
+        </label>
+        <label>
+          시작 체력
+          <select id="low">
+            <option value="100">100%</option>
+            <option value="30">30%</option>
+            <option value="20">20%</option>
+          </select>
+        </label>
+        <button id="reset">위치·체력 초기화 (R)</button>
+        <output id="readout"></output>
+      </section>
+      <div class="sectiontitle"><h2>파이터 선택</h2></div>
+      <div id="roster"></div>
+      <div class="details">
+        <div>
+          <small>PASSIVE</small>
+          <h3 id="pass"></h3>
+          <p id="desc"></p>
+        </div>
+        <div class="commands" id="cmd"></div>
+      </div>
+    </main>
+    <dialog id="aiPause" aria-label="AI 대전 일시정지">
+      <button type="button" id="aiResume">계속하기</button>
+      <button type="button" id="aiHome">메뉴로 돌아가기</button>
+      <button type="button" id="aiGuide">조작법</button>
+    </dialog>
+    <dialog id="guide">
+      <h2>조작법</h2>
+      <p class="fight-tip">
+        <kbd>Q → W → E</kbd>
+        타격을 확인하고 다음 키 입력　·　
+        <kbd>오른쪽 Shift 홀드</kbd>
+        가드　·　
+        <kbd>Shift + Q</kbd>
+        밀착 잡기　·　
+        <kbd>Space</kbd>
+        백스텝
+      </p>
+      <p>← →　이동　 ↑　점프　 ↓　앉기</p>
+      <p>Q · W · E · D　캐릭터 고유 기술</p>
+      <p>오른쪽 또는 왼쪽 Shift　가드 · ←← / →→　대시 (재사용 1초)</p>
+      <p>상대 체력을 먼저 소진하거나 제한 시간 종료 시 더 많은 체력을 남겨 두 라운드를 먼저 따내세요.</p>
+      <button onclick="guide.close()">닫기</button>
+    </dialog>
+    <script src="stage.js"></script>
+    <script src="arenas.js"></script>
+    <script src="fighters.js"></script>
+    <script src="portraits.js"></script>
+    <script src="dojo.js"></script>
+    <script src="engine.js"></script>
+    <script src="ui.js"></script>
+    <script src="fullscreen.js"></script>
+    <script src="menu.js"></script>
+    <script src="online.js"></script>
+    <script src="fight-view.js"></script>
+  </body>
+</html>
