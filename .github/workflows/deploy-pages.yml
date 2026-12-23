@@ -1,0 +1,66 @@
+name: Deploy LOOKISM to GitHub Pages
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # 저장소의 기본 브랜치만 배포한다.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: 프로젝트 확인 및 테스트 후 정적 파일 준비
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f LOOKISM/src/game/engine.js ]]; then
+            cd LOOKISM
+          fi
+          if [[ ! -f package.json || ! -f src/game/engine.js ]]; then
+            echo "::error::저장소 루트 또는 LOOKISM 폴더에 개발용 소스를 풀어 주세요."
+            exit 1
+          fi
+
+          # v75의 npm test는 빌드 후 원본 통합 테스트를 실행한다.
+          # 외부 의존성은 문서 생성에만 필요하다.
+          npm test
+          test -s dist/index.html
+          test -s dist/engine.js
+
+          # Pages에는 브라우저가 사용할 파일만 게시한다.
+          mkdir -p "$RUNNER_TEMP/lookism-pages"
+          cp -R dist/. "$RUNNER_TEMP/lookism-pages/"
+          rm -rf "$RUNNER_TEMP/lookism-pages/server"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/lookism-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages 게시
+        id: deployment
+        uses: actions/deploy-pages@v4
